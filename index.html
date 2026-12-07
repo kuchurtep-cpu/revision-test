@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Revision Test — 100 вопросов</title>
+<meta name="description" content="Revision test: 100 вопросов из трёх блоков вперемешку. Грамматика, лексика, предлоги, словообразование.">
+<style>
+  :root{
+    --bg1:#f4f1fb;
+    --bg2:#eef8f5;
+    --card:#ffffff;
+    --text:#37324a;
+    --muted:#8a849c;
+    --line:#e7e2f0;
+    --accent:#6c5ce7;
+    --accent-dark:#5546d6;
+    --accent-soft:#ece9ff;
+    --ok:#2f9e6e;
+    --ok-bg:#e6f6ee;
+    --ok-line:#9bd6b8;
+    --bad:#d64550;
+    --bad-bg:#fdecee;
+    --bad-line:#efb3b8;
+    --skip:#a77b1f;
+    --skip-bg:#fbf4e2;
+    --skip-line:#e4cd94;
+    --shadow:0 10px 30px rgba(74, 60, 120, .08);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    padding:0;
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.6;
+    background:
+      radial-gradient(900px 500px at 8% -5%, #e9e3ff 0%, transparent 55%),
+      radial-gradient(800px 500px at 100% 0%, #dff5ec 0%, transparent 50%),
+      linear-gradient(135deg, var(--bg1), var(--bg2));
+    background-attachment:fixed;
+    min-height:100vh;
+  }
+  .wrap{max-width:940px;margin:0 auto;padding:28px 16px 80px;}
+  header{text-align:center;margin-bottom:20px;}
+  .eyebrow{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-soft);
+    border-radius:999px;
+    padding:6px 12px;
+    margin-bottom:12px;
+  }
+  h1{
+    margin:0 0 8px;
+    font-size:clamp(28px, 5vw, 40px);
+    line-height:1.15;
+    letter-spacing:-.02em;
+    color:#2f2a43;
+  }
+  header p{margin:0;color:var(--muted);font-size:15px;}
+  .intro{
+    background:rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.9);
+    box-shadow:var(--shadow);
+    border-radius:18px;
+    padding:16px 20px;
+    margin:20px 0 14px;
+    font-size:14.5px;
+    color:#5a5470;
+    backdrop-filter:blur(8px);
+  }
+  .intro p{margin:0 0 8px;}
+  .intro p:last-child{margin-bottom:0;}
+  .intro strong{color:#433c60;}
+  .progress{
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:rgba(244,241,251,.82);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(231,226,240,.9);
+    border-radius:14px;
+    padding:10px 14px;
+    margin:14px 0 18px;
+    box-shadow:0 6px 18px rgba(74,60,120,.06);
+  }
+  .progress-top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--muted);margin-bottom:7px;}
+  .progress-top b{color:var(--text);font-weight:600;}
+  .track{height:8px;border-radius:999px;background:#e5e0f2;overflow:hidden;}
+  .bar{height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,var(--accent),#9b8cff);transition:width .25s ease;}
+  .qcard{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:18px 20px 20px;
+    margin:0 0 14px;
+    box-shadow:0 4px 18px rgba(74,60,120,.045);
+    transition:border-color .18s ease, box-shadow .18s ease, background .18s ease;
+  }
+  .qcard.is-correct{border-color:var(--ok-line);background:linear-gradient(180deg,#fff, #f5fcf8);}
+  .qcard.is-wrong{border-color:var(--bad-line);background:linear-gradient(180deg,#fff, #fff7f8);}
+  .qcard.is-skipped{border-color:var(--skip-line);background:linear-gradient(180deg,#fff, #fffbf1);}
+  .qhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .qnum{
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:32px;height:32px;padding:0 8px;
+    border-radius:10px;
+    background:var(--accent-soft);
+    color:var(--accent-dark);
+    font-weight:700;font-size:14px;
+  }
+  .qnum.small{min-width:28px;height:28px;font-size:13px;}
+  .topic{
+    font-size:12px;font-weight:600;
+    color:#5d5478;
+    background:#f3f0fa;
+    border:1px solid #e6e0f4;
+    border-radius:999px;
+    padding:3px 9px;
+    white-space:nowrap;
+  }
+  .qtype{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap;}
+  .qtext{margin:0;font-size:16px;line-height:1.75;color:#3c3651;}
+  .blank{color:#b3a9cf;font-weight:700;letter-spacing:.04em;}
+  .options{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;}
+  .opt{
+    display:flex;align-items:flex-start;gap:9px;
+    padding:10px 12px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:#fbfaff;
+    cursor:pointer;
+    font-size:14.5px;
+    line-height:1.45;
+    transition:border-color .15s ease, background .15s ease, transform .15s ease;
+  }
+  .opt:hover{border-color:#cfc6ee;background:#f7f4ff;}
+  .opt input{margin-top:3px;accent-color:var(--accent);flex:0 0 auto;}
+  .opt.ok{border-color:var(--ok-line);background:var(--ok-bg);}
+  .opt.bad{border-color:var(--bad-line);background:var(--bad-bg);}
+  .answer{
+    display:inline-block;
+    min-width:130px;
+    max-width:100%;
+    margin:0 3px;
+    padding:2px 8px 3px;
+    border:none;
+    border-bottom:2px solid var(--accent);
+    border-radius:6px 6px 0 0;
+    background:#f7f5ff;
+    color:var(--text);
+    font:inherit;
+    font-size:15.5px;
+    outline:none;
+    transition:border-color .15s ease, background .15s ease;
+  }
+  .answer:focus{background:#efeaff;border-bottom-color:var(--accent-dark);box-shadow:0 0 0 4px rgba(108,92,231,.12);}
+  .answer::placeholder{color:#b2aac6;font-size:13.5px;}
+  .answer.ok{border-bottom-color:var(--ok);background:var(--ok-bg);}
+  .answer.bad{border-bottom-color:var(--bad);background:var(--bad-bg);}
+  .answer.skip{border-bottom-color:var(--skip);background:var(--skip-bg);}
+  .extraline{margin-top:14px;padding:11px 13px;border:1px dashed #d8d0ec;border-radius:12px;background:#faf8ff;font-size:14.5px;color:#5a5470;}
+  .extraline label{display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+  .actions{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 10px;}
+  button{
+    font:inherit;font-weight:650;
+    border-radius:12px;
+    padding:12px 22px;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .12s ease, box-shadow .15s ease, background .15s ease;
+  }
+  button:active{transform:translateY(1px);}
+  .btn-primary{
+    background:linear-gradient(135deg,var(--accent),#8e7bff);
+    color:#fff;
+    box-shadow:0 8px 20px rgba(108,92,231,.28);
+  }
+  .btn-primary:hover{box-shadow:0 10px 24px rgba(108,92,231,.36);}
+  .btn-ghost{background:#fff;color:#5a5470;border-color:var(--line);}
+  .btn-ghost:hover{background:#f7f4ff;border-color:#d6cdef;}
+  #results{margin-top:26px;}
+  .scorecard{
+    background:linear-gradient(135deg,#2f2a43,#4a3f76 60%,#6c5ce7);
+    color:#fff;
+    border-radius:22px;
+    padding:22px 24px;
+    box-shadow:0 14px 34px rgba(60,45,120,.22);
+    display:flex;align-items:center;gap:22px;flex-wrap:wrap;
+  }
+  .scorecard.perfect{background:linear-gradient(135deg,#1f6f4d,#2f9e6e 60%,#54c792);}
+  .pct{font-size:48px;font-weight:800;line-height:1;letter-spacing:-.03em;}
+  .scoreline{font-size:16px;opacity:.92;}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;}
+  .pill{border-radius:999px;padding:5px 11px;font-size:13px;font-weight:650;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);}
+  .review-title{margin:26px 0 10px;font-size:20px;color:#2f2a43;display:flex;align-items:center;gap:8px;}
+  .review-title span{font-size:13px;font-weight:700;color:#fff;background:var(--bad);border-radius:999px;padding:2px 9px;}
+  .review-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-left:5px solid var(--bad-line);
+    border-radius:16px;
+    padding:16px 18px;
+    margin-bottom:12px;
+    box-shadow:0 4px 16px rgba(74,60,120,.04);
+  }
+  .review-head{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+  .review-q{margin:0 0 10px;font-size:15.5px;line-height:1.7;color:#3c3651;}
+  .answer-line{margin:3px 0;font-size:14px;color:#6b647f;}
+  .bad-text{color:var(--bad);font-weight:650;text-decoration:line-through;text-decoration-thickness:1px;}
+  .good-text{color:var(--ok);font-weight:700;}
+  .muted{color:var(--muted);font-style:italic;}
+  .hl{color:#1f6f4d;font-weight:750;background:#e6f6ee;border-radius:5px;padding:1px 5px;}
+  .explain{margin:9px 0 0;padding-top:9px;border-top:1px dashed #ece7f5;font-size:13.5px;color:#7a738e;}
+  .allgood{
+    margin-top:18px;padding:18px 20px;border-radius:16px;
+    background:var(--ok-bg);border:1px solid var(--ok-line);
+    color:#1f6f4d;font-weight:650;text-align:center;font-size:16px;
+  }
+  footer{margin-top:30px;text-align:center;color:var(--muted);font-size:12.5px;}
+  @media (max-width:640px){
+    .wrap{padding:20px 12px 60px;}
+    .qcard{padding:16px 15px 18px;border-radius:16px;}
+    .options{grid-template-columns:1fr;}
+    .qtype{display:none;}
+    .scorecard{padding:18px;}
+    .pct{font-size:40px;}
+    .pills{margin-left:0;}
+    .answer{min-width:110px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{scroll-behavior:auto !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="eyebrow">English Revision</span>
+    <h1>Revision Test</h1>
+    <p>100 вопросов · три блока · вперемешку</p>
+  </header>
+
+  <section class="intro">
+    <p><strong>50 вопросов</strong> с выбором варианта и <strong>50</strong> с вводом ответа. В заданиях <strong>«Лишнее слово»</strong> впишите слово, которое нужно убрать из предложения.</p>
+    <p>Регистр и лишние пробелы не важны. В заданиях со словообразованием вводите слово целиком, например <em>movement</em>.</p>
+  </section>
+
+  <div class="progress">
+    <div class="progress-top"><span>Отвечено: <b id="answered">0 / 100</b></span><span id="percent">0%</span></div>
+    <div class="track"><div class="bar" id="bar"></div></div>
+  </div>
+
+  <main id="quiz"></main>
+
+  <div class="actions">
+    <button class="btn-primary" id="check" type="button">Check answers</button>
+    <button class="btn-ghost" id="reset" type="button">Try again</button>
+  </div>
+
+  <section id="results" hidden></section>
+
+  <footer><a href="../" style="color:inherit;text-decoration:none;">← На главную</a> · Revision test · Blocks 1–3 · 100 questions</footer>
+</div>
+
+<script>
+const DATA = [
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "Up to now, I have never ______ to Japan.",
+    "o": [
+      "been",
+      "had been",
+      "was",
+      "am being"
+    ],
+    "a": 0,
+    "e": "Up to now + Present Perfect: have never been."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "She reacted calmly ______ the bad news.",
+    "a": [
+      "to"
+    ],
+    "e": "react to smth — реагировать на что-либо."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "He ______ his hand every time the teacher asks a question.",
+    "o": [
+      "raises",
+      "rises",
+      "arises",
+      "increases"
+    ],
+    "a": 0,
+    "e": "Raise — поднимать что-то (руку)."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "She has a natural talent ______ drawing landscapes.",
+    "a": [
+      "for"
+    ],
+    "e": "talent for smth — талант к чему-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "Since then, the small café ______ one of the most popular places in town.",
+    "o": [
+      "became",
+      "has become",
+      "had become",
+      "was becoming"
+    ],
+    "a": 1,
+    "e": "Since then — Present Perfect: has become."
+  },
+  {
+    "block": 3,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "Thanks ______ your help, we finished the project on time.",
+    "a": [
+      "to"
+    ],
+    "e": "thanks to smth — благодаря чему-либо."
+  },
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "By then, they ______ the report and were ready to take their places.",
+    "o": [
+      "finished",
+      "had finished",
+      "have finished",
+      "finish"
+    ],
+    "a": 1,
+    "e": "By then — Past Perfect: had finished."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "Don't stand ______ the way — I can't pass.",
+    "a": [
+      "in"
+    ],
+    "e": "stand in the way — стоять на пути, мешать."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "The sun ______ in the east every morning.",
+    "o": [
+      "raises",
+      "rises",
+      "arises",
+      "increases"
+    ],
+    "a": 1,
+    "e": "Rise — подниматься самому (солнце)."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "The heavy rain resulted ______ the cancellation of the match.",
+    "a": [
+      "in"
+    ],
+    "e": "result in — приводить к."
+  },
+  {
+    "block": 2,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "Many tourists came to the island hoping to find peace. New hotels ______ and opened quickly.",
+    "o": [
+      "built",
+      "have built",
+      "were built",
+      "are building"
+    ],
+    "a": 2,
+    "e": "Отели были построены → Past Simple Passive: were built."
+  },
+  {
+    "block": 3,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "She has been ______ a lot of pressure recently.",
+    "a": [
+      "under"
+    ],
+    "e": "be under pressure — быть под давлением."
+  },
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "I ______ her for ten years; we met in London in 2016.",
+    "o": [
+      "knew",
+      "had known",
+      "know",
+      "have known"
+    ],
+    "a": 3,
+    "e": "For ten years — Present Perfect: have known."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "We should be kind ______ animals.",
+    "a": [
+      "to"
+    ],
+    "e": "be kind to smb — быть добрым к кому-либо."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "We are trying to ______ money for the school library.",
+    "o": [
+      "raise",
+      "rise",
+      "arise",
+      "increase"
+    ],
+    "a": 0,
+    "e": "Raise money — собирать деньги."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "Fast driving can lead ______ terrible accidents.",
+    "a": [
+      "to"
+    ],
+    "e": "lead to — приводить к."
+  },
+  {
+    "block": 2,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "It ______ three years since I ______ to this city.",
+    "o": [
+      "is / have moved",
+      "had been / moved",
+      "was / had moved",
+      "is / moved"
+    ],
+    "a": 3,
+    "e": "It is … since + Past Simple: is / moved."
+  },
+  {
+    "block": 3,
+    "topic": "Question words",
+    "type": "fill",
+    "q": "______ does she do? — She is a medical nurse.",
+    "a": [
+      "what"
+    ],
+    "e": "What does she do? — вопрос о профессии."
+  },
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "Since he ______ working here, he ______ a single deadline.",
+    "o": [
+      "started / hasn't missed",
+      "has started / didn't miss",
+      "started / didn't miss",
+      "starts / hasn't missed"
+    ],
+    "a": 0,
+    "e": "Since + Past Simple; главное предложение — Present Perfect."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "I met him ______ the way home.",
+    "a": [
+      "on"
+    ],
+    "e": "on the way home — по дороге домой."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "Farmers in this region ______ cattle for a living.",
+    "o": [
+      "raise",
+      "rise",
+      "arise",
+      "increase"
+    ],
+    "a": 0,
+    "e": "Raise cattle — разводить скот."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "The doctor tried to find the cause ______ the infection.",
+    "a": [
+      "of"
+    ],
+    "e": "the cause of smth — причина чего-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Articles",
+    "type": "mc",
+    "q": "She goes to work on ______ bus every morning.",
+    "o": [
+      "a",
+      "an",
+      "the",
+      "—"
+    ],
+    "a": 2,
+    "e": "on the bus — конкретный автобус."
+  },
+  {
+    "block": 3,
+    "topic": "Question words",
+    "type": "fill",
+    "q": "______ is no need to take a taxi. The weather is fine.",
+    "a": [
+      "there"
+    ],
+    "e": "There is no need — нет необходимости."
+  },
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "So far, we ______ where to go on holiday.",
+    "o": [
+      "haven't decided",
+      "didn't decide",
+      "hadn't decided",
+      "don't decide"
+    ],
+    "a": 0,
+    "e": "So far — Present Perfect: haven't decided."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "He wants to follow ______ his father's footsteps.",
+    "a": [
+      "in"
+    ],
+    "e": "follow in somebody's footsteps — пойти по чьим-либо стопам."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "He ______ from his chair to greet the guests.",
+    "o": [
+      "rose",
+      "raised",
+      "arose",
+      "increased"
+    ],
+    "a": 0,
+    "e": "Rose — поднялся сам (из кресла)."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "He paid me a compliment ______ my cooking.",
+    "a": [
+      "on"
+    ],
+    "e": "a compliment on smth — комплимент по поводу чего-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Articles",
+    "type": "mc",
+    "q": "I usually go to school by ______ bus.",
+    "o": [
+      "a",
+      "an",
+      "the",
+      "—"
+    ],
+    "a": 3,
+    "e": "by bus — без артикля."
+  },
+  {
+    "block": 3,
+    "topic": "Relative pronouns",
+    "type": "fill",
+    "q": "Maurice Gatsonides was a Dutch rally driver ______ invented the speed cameras which you can see on motorways.",
+    "a": [
+      "who",
+      "that"
+    ],
+    "e": "who / that — относительное местоимение для человека."
+  },
+  {
+    "block": 1,
+    "topic": "Tenses",
+    "type": "mc",
+    "q": "It's the first time I ______ such a powerful car.",
+    "o": [
+      "drove",
+      "have driven",
+      "had driven",
+      "drive"
+    ],
+    "a": 1,
+    "e": "It's the first time + Present Perfect: have driven."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "You should stick ______ your decision.",
+    "a": [
+      "to"
+    ],
+    "e": "stick to smth — придерживаться чего-либо."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "She has ______ kids who are now successful professionals.",
+    "o": [
+      "raised",
+      "risen",
+      "increased",
+      "arisen"
+    ],
+    "a": 0,
+    "e": "Raise kids — воспитывать детей."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "The manager refused to comment ______ the recent scandal.",
+    "a": [
+      "on"
+    ],
+    "e": "comment on smth — комментировать что-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Articles",
+    "type": "mc",
+    "q": "Let's catch ______ bus — I'm very tired.",
+    "o": [
+      "a",
+      "an",
+      "the",
+      "—"
+    ],
+    "a": 0,
+    "e": "catch a bus — неопределённый артикль."
+  },
+  {
+    "block": 3,
+    "topic": "Relative pronouns",
+    "type": "fill",
+    "q": "He was interested in a historic town the inhabitants of ______ had played a significant role in the region's founding.",
+    "a": [
+      "which"
+    ],
+    "e": "the inhabitants of which — формальное относительное местоимение."
+  },
+  {
+    "block": 1,
+    "topic": "Numerals",
+    "type": "mc",
+    "q": "There are approximately ______ known species of animals and plants.",
+    "o": [
+      "twenty thousands",
+      "twenty thousand"
+    ],
+    "a": 1,
+    "e": "После числительного thousand не добавляется -s: twenty thousand."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "You can solve this problem ______ this way.",
+    "a": [
+      "in"
+    ],
+    "e": "in this way — таким образом."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "The teacher ______ an important question during the meeting.",
+    "o": [
+      "raised",
+      "rose",
+      "increased",
+      "arose"
+    ],
+    "a": 0,
+    "e": "Raise a question — поднять вопрос."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "I need some advice ______ how to fix this computer.",
+    "a": [
+      "on"
+    ],
+    "e": "advice on smth — совет по поводу чего-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Articles",
+    "type": "mc",
+    "q": "I prefer to go on ______ train — it's more comfortable.",
+    "o": [
+      "a",
+      "an",
+      "the",
+      "—"
+    ],
+    "a": 2,
+    "e": "on the train — конкретный вид транспорта."
+  },
+  {
+    "block": 3,
+    "topic": "Question words",
+    "type": "fill",
+    "q": "______ you need is something that makes you smarter and helps you remember better — a piece of chocolate.",
+    "a": [
+      "what"
+    ],
+    "e": "What you need is… — придаточное-подлежащее."
+  },
+  {
+    "block": 1,
+    "topic": "Numerals",
+    "type": "mc",
+    "q": "Look at the answer to Quiz B ______.",
+    "o": [
+      "on the page 149",
+      "at page 149",
+      "in the 149 page",
+      "on page 149"
+    ],
+    "a": 3,
+    "e": "Перед номером страницы артикль не нужен: on page 149."
+  },
+  {
+    "block": 2,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "We need to deal ______ this problem as soon as possible.",
+    "a": [
+      "with"
+    ],
+    "e": "deal with smth — справляться с чем-либо."
+  },
+  {
+    "block": 3,
+    "topic": "Rise / Raise / Increase",
+    "type": "mc",
+    "q": "Smoke was ______ from the chimney.",
+    "o": [
+      "rising",
+      "raising",
+      "increasing",
+      "arising"
+    ],
+    "a": 0,
+    "e": "Rise — подниматься самому (дым)."
+  },
+  {
+    "block": 1,
+    "topic": "Prepositions",
+    "type": "fill",
+    "q": "Social media has a huge impact ______ teenagers today.",
+    "a": [
+      "on"
+    ],
+    "e": "impact on smth — влияние на что-либо."
+  },
+  {
+    "block": 2,
+    "topic": "Conjunctions",
+    "type": "mc",
+    "q": "______ drums are not the easiest instruments to transport, the other members of Ben's band started appearing at his home with their guitars.",
+    "o": [
+      "Because of",
+      "In order that",
+      "So that",
+      "Since"
+    ],
+    "a": 3,
+    "e": "Причина → since."
+  },
+  {
+    "block": 3,
+    "topic": "Relative pronouns",
+    "type": "fill",
+    "q": "The book, from ______ I took this information, is reliable.",
+    "a": [
+      "which"
+    ],
+    "e": "from which — относительное местоимение."
+  },
+  {
+    "block": 1,
+    "topic": "Numerals",
+    "type": "mc",
+    "q": "There was a ______ delay to their flight.",
+    "o": [
+      "three-hours",
+      "three-hour"
+    ],
+    "a": 1,
+    "e": "В составном прилагательном числительное стоит в единственном числе: a three-hour delay."
+  },
+  {
+    "block": 2,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "However, do not everybody approves of zoos.",
+    "a": [
+      "do"
+    ],
+    "e": "Лишнее do: not everybody approves."
+  },
+  {
+    "block": 3,
+    "topic": "Comparison",
+    "type": "mc",
+    "q": "He has to work ______ in this new job than he used to in his old one.",
+    "o": [
+      "the hardest",
+      "more hardly",
+      "much more harder",
+      "a lot harder",
+      "far more hardly"
+    ],
+    "a": 3,
+    "e": "Сравнительная степень: a lot harder."
+  },
+  {
+    "block": 1,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "These clips, usually around eight seconds long, are designed to have trigger emotions before viewers can think critically.",
+    "a": [
+      "have"
+    ],
+    "e": "Лишнее have: are designed to trigger."
+  },
+  {
+    "block": 2,
+    "topic": "Conjunctions",
+    "type": "mc",
+    "q": "He studied hard ______ pass the exam.",
+    "o": [
+      "so that",
+      "so as to",
+      "because",
+      "since"
+    ],
+    "a": 1,
+    "e": "Цель + инфинитив → so as to."
+  },
+  {
+    "block": 3,
+    "topic": "Question words",
+    "type": "fill",
+    "q": "______ is the weather like today?",
+    "a": [
+      "what"
+    ],
+    "e": "What is the weather like? — какая сегодня погода?"
+  },
+  {
+    "block": 1,
+    "topic": "Numerals",
+    "type": "mc",
+    "q": "In the ______ century it was thought that a compass needle pointed north.",
+    "o": [
+      "sixteen",
+      "sixteenth"
+    ],
+    "a": 1,
+    "e": "Века образуются порядковыми числительными: the sixteenth century."
+  },
+  {
+    "block": 2,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "This is no longer happens and it is accepted that the purpose of zoos is for people to see animals behaving naturally.",
+    "a": [
+      "is"
+    ],
+    "e": "Лишнее is: this no longer happens."
+  },
+  {
+    "block": 3,
+    "topic": "Numerals",
+    "type": "mc",
+    "q": "For ______ time, I've told you to stop making a mess.",
+    "o": [
+      "thousand",
+      "thousands",
+      "thousand of",
+      "thousands of",
+      "the thousandth"
+    ],
+    "a": 4,
+    "e": "For the thousandth time — в тысячный раз."
+  },
+  {
+    "block": 1,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "Because they are short, they can be made quickly and shared widely, which is makes them powerful tools for spreading misinformation.",
+    "a": [
+      "is"
+    ],
+    "e": "Лишнее is: which makes them."
+  },
+  {
+    "block": 2,
+    "topic": "Conjunctions",
+    "type": "mc",
+    "q": "He got up early ______ he could catch the first train.",
+    "o": [
+      "because of",
+      "so that",
+      "since",
+      "in order"
+    ],
+    "a": 1,
+    "e": "Цель + подлежащее + could → so that."
+  },
+  {
+    "block": 3,
+    "topic": "Collocations",
+    "type": "fill",
+    "q": "At first the interview was very tense, but then John ______ a joke, and after that the atmosphere was more relaxing.",
+    "a": [
+      "made"
+    ],
+    "e": "make a joke — пошутить."
+  },
+  {
+    "block": 1,
+    "topic": "Pronouns",
+    "type": "mc",
+    "q": "We finished the project meeting early, after ______ everyone discussed the next steps.",
+    "o": [
+      "which",
+      "what"
+    ],
+    "a": 0,
+    "e": "After which — относительное местоимение для целого предложения."
+  },
+  {
+    "block": 2,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "Working from home might suit to some people, but I don't think it's a good idea for the majority.",
+    "a": [
+      "to"
+    ],
+    "e": "Лишнее to: suit some people."
+  },
+  {
+    "block": 1,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "Everywhere Kama goes, he makes people to smile and laugh, bringing joy to the world, just like surfing itself.",
+    "a": [
+      "to"
+    ],
+    "e": "Лишнее to: makes people smile."
+  },
+  {
+    "block": 2,
+    "topic": "Conjunctions",
+    "type": "mc",
+    "q": "She spoke loudly ______ everyone could hear her.",
+    "o": [
+      "so as to",
+      "so that",
+      "because",
+      "since"
+    ],
+    "a": 1,
+    "e": "Цель + подлежащее + could → so that."
+  },
+  {
+    "block": 3,
+    "topic": "Collocations",
+    "type": "fill",
+    "q": "She admitted that she had ______ a lie to protect her sister.",
+    "a": [
+      "told"
+    ],
+    "e": "tell a lie — солгать."
+  },
+  {
+    "block": 1,
+    "topic": "Pronouns",
+    "type": "mc",
+    "q": "Although we interviewed five different candidates, ______ of them possessed the necessary qualifications.",
+    "o": [
+      "neither",
+      "both",
+      "either",
+      "none"
+    ],
+    "a": 3,
+    "e": "None of them — для трёх и более лиц; neither — только для двух."
+  },
+  {
+    "block": 2,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "I need the routine of going into an office to have motivate me to get my work done.",
+    "a": [
+      "have"
+    ],
+    "e": "Лишнее have: to motivate me."
+  },
+  {
+    "block": 1,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "The sensation of getting into the sky and watching the ground fall away beneath us was such truly unforgettable.",
+    "a": [
+      "such"
+    ],
+    "e": "Лишнее such: was truly unforgettable."
+  },
+  {
+    "block": 2,
+    "topic": "Lexis",
+    "type": "mc",
+    "q": "The most complicated robots can make decisions and ______ with problems.",
+    "o": [
+      "succeed",
+      "deal",
+      "follow",
+      "approach"
+    ],
+    "a": 1,
+    "e": "deal with problems — справляться с проблемами."
+  },
+  {
+    "block": 3,
+    "topic": "Collocations",
+    "type": "fill",
+    "q": "Max always ______ careful attention to what he is told.",
+    "a": [
+      "pays"
+    ],
+    "e": "pay attention to — обращать внимание на."
+  },
+  {
+    "block": 1,
+    "topic": "Agreement",
+    "type": "mc",
+    "q": "Nowadays a lot of money ______ spent by consumers on streaming services.",
+    "o": [
+      "are",
+      "have",
+      "were",
+      "is"
+    ],
+    "a": 3,
+    "e": "Money — неисчисляемое существительное: is."
+  },
+  {
+    "block": 2,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "The editor asked him to ______ the article before publication. (SHORT)",
+    "a": [
+      "shorten"
+    ],
+    "e": "short → shorten."
+  },
+  {
+    "block": 1,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "The challenge is finding a balance that prepares students for the future while it also developing their individual talents.",
+    "a": [
+      "it"
+    ],
+    "e": "Лишнее it: while also developing."
+  },
+  {
+    "block": 2,
+    "topic": "Lexis",
+    "type": "mc",
+    "q": "So for the next experiment, the birds were given a small ______ of tools to choose from.",
+    "o": [
+      "group",
+      "total",
+      "several",
+      "number"
+    ],
+    "a": 3,
+    "e": "a small number of tools — небольшое количество инструментов."
+  },
+  {
+    "block": 3,
+    "topic": "Collocations",
+    "type": "fill",
+    "q": "Who ______ the financial decisions in your company?",
+    "a": [
+      "makes"
+    ],
+    "e": "make decisions — принимать решения."
+  },
+  {
+    "block": 1,
+    "topic": "Pronouns",
+    "type": "mc",
+    "q": "______ one knew the secret password to the hidden garden.",
+    "o": [
+      "No",
+      "Not",
+      "None",
+      "Nobody"
+    ],
+    "a": 0,
+    "e": "No one — отрицательное местоимение-подлежащее."
+  },
+  {
+    "block": 2,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "It is ______ to argue with the referee — you will only get a yellow card. (NECESSARY)",
+    "a": [
+      "unnecessary"
+    ],
+    "e": "necessary → unnecessary."
+  },
+  {
+    "block": 1,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "The sudden ______ of young people to big cities worries many small towns. (MOVE)",
+    "a": [
+      "movement"
+    ],
+    "e": "move → movement."
+  },
+  {
+    "block": 2,
+    "topic": "Lexis",
+    "type": "mc",
+    "q": "However, a Japanese robot ______ Asimo can walk on two legs.",
+    "o": [
+      "familiar",
+      "titled",
+      "referred",
+      "called"
+    ],
+    "a": 3,
+    "e": "called Asimo — по имени Асимо."
+  },
+  {
+    "block": 3,
+    "topic": "Collocations",
+    "type": "fill",
+    "q": "We are ______ forward to hearing from you shortly.",
+    "a": [
+      "looking"
+    ],
+    "e": "look forward to — с нетерпением ждать."
+  },
+  {
+    "block": 1,
+    "topic": "Agreement",
+    "type": "mc",
+    "q": "There was little time to finish the project, ______ there?",
+    "o": [
+      "wasn't",
+      "was",
+      "did",
+      "didn't"
+    ],
+    "a": 1,
+    "e": "Little имеет отрицательное значение → хвостик положительный: was there."
+  },
+  {
+    "block": 2,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "She always buys ______ clothes because she follows every new trend. (FASHION)",
+    "a": [
+      "fashionable"
+    ],
+    "e": "fashion → fashionable."
+  },
+  {
+    "block": 1,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "That style of jacket is really ______ nowadays and nobody wears it. (FASHION)",
+    "a": [
+      "unfashionable"
+    ],
+    "e": "fashion → fashionable → unfashionable."
+  },
+  {
+    "block": 2,
+    "topic": "Lexis",
+    "type": "mc",
+    "q": "Scientists also noticed that the birds could actually use stones as tools to ______ out simple tasks.",
+    "o": [
+      "take",
+      "carry",
+      "make",
+      "check"
+    ],
+    "a": 1,
+    "e": "carry out tasks — выполнять задания."
+  },
+  {
+    "block": 3,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "The flight attendants provided excellent service, and the in-flight entertainment was helped to pass the time.",
+    "a": [
+      "was"
+    ],
+    "e": "Лишнее was: the entertainment helped to pass the time."
+  },
+  {
+    "block": 1,
+    "topic": "Agreement",
+    "type": "mc",
+    "q": "Gymnastics ______ like turning hard work into something that looks effortless.",
+    "o": [
+      "look",
+      "looks",
+      "are looking",
+      "were looking"
+    ],
+    "a": 1,
+    "e": "Gymnastics — один вид спорта: looks."
+  },
+  {
+    "block": 1,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "Clean water and fresh food are basic ______ for a healthy life. (NECESSARY)",
+    "a": [
+      "necessities"
+    ],
+    "e": "necessary → necessity; множественное число necessities."
+  },
+  {
+    "block": 2,
+    "topic": "Lexis",
+    "type": "mc",
+    "q": "This discovery may ______ to a new understanding of animal behaviour.",
+    "o": [
+      "take",
+      "result",
+      "go",
+      "lead"
+    ],
+    "a": 3,
+    "e": "lead to — приводить к."
+  },
+  {
+    "block": 3,
+    "topic": "Extra word",
+    "type": "fill",
+    "q": "I just treated myself to by far the best coffee what I've ever had, and it was nowhere near as expensive as my usual coffee shop!",
+    "a": [
+      "what"
+    ],
+    "e": "Лишнее what: the best coffee I've ever had."
+  },
+  {
+    "block": 1,
+    "topic": "Agreement",
+    "type": "mc",
+    "q": "______ sheep taken good care of on the farm these days?",
+    "o": [
+      "Is",
+      "Are",
+      "Do",
+      "Does"
+    ],
+    "a": 1,
+    "e": "Sheep здесь во множественном числе: Are."
+  },
+  {
+    "block": 1,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "The chorus of that song is so ______ that everyone sings it after one listen. (CATCH)",
+    "a": [
+      "catchy"
+    ],
+    "e": "catch → catchy."
+  },
+  {
+    "block": 2,
+    "topic": "Etiquette",
+    "type": "mc",
+    "q": "— Yes, of course. Here you are.",
+    "o": [
+      "Are you from Belarus?",
+      "Would you like tea?",
+      "Can I borrow your pen?",
+      "Have you finished?"
+    ],
+    "a": 2,
+    "e": "Ответ на просьбу дать что-то: Can I borrow your pen?"
+  },
+  {
+    "block": 3,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "Factory waste has already ______ the local wildlife and destroyed their natural habitat. (DANGER)",
+    "a": [
+      "endangered"
+    ],
+    "e": "danger → endanger → endangered (Present Perfect)."
+  },
+  {
+    "block": 1,
+    "topic": "Articles",
+    "type": "mc",
+    "q": "______ Great Lakes are in North America.",
+    "o": [
+      "— (без артикля)",
+      "The",
+      "A"
+    ],
+    "a": 1,
+    "e": "Названия групп озёр употребляются с the: The Great Lakes."
+  },
+  {
+    "block": 2,
+    "topic": "Etiquette",
+    "type": "mc",
+    "q": "— Sure, go ahead.",
+    "o": [
+      "Are you going home for Christmas?",
+      "Could I sit here?",
+      "Could you pass the salt, please?",
+      "Are you going to see the doctor?"
+    ],
+    "a": 1,
+    "e": "Разрешение: Could I sit here?"
+  },
+  {
+    "block": 3,
+    "topic": "Word formation",
+    "type": "fill",
+    "q": "The weather is getting ______ cold as we approach the end of November. (INCREASE)",
+    "a": [
+      "increasingly"
+    ],
+    "e": "increase → increasingly."
+  },
+  {
+    "block": 1,
+    "topic": "Collocations",
+    "type": "mc",
+    "q": "______ a flight",
+    "o": [
+      "do",
+      "make",
+      "take",
+      "go"
+    ],
+    "a": 2,
+    "e": "take a flight — совершить перелёт."
+  },
+  {
+    "block": 1,
+    "topic": "Collocations",
+    "type": "mc",
+    "q": "______ on a flight",
+    "o": [
+      "do",
+      "make",
+      "take",
+      "go"
+    ],
+    "a": 3,
+    "e": "go on a flight — отправиться в полёт."
+  },
+  {
+    "block": 1,
+    "topic": "Collocations",
+    "type": "mc",
+    "q": "get ______ in the rain",
+    "o": [
+      "taken",
+      "made",
+      "caught",
+      "doing"
+    ],
+    "a": 2,
+    "e": "get caught in the rain — попасть под дождь."
+  },
+  {
+    "block": 1,
+    "topic": "Collocations",
+    "type": "mc",
+    "q": "______ up a new hobby",
+    "o": [
+      "make",
+      "take",
+      "do"
+    ],
+    "a": 1,
+    "e": "take up a new hobby — начать заниматься новым хобби."
+  }
+];
+
+const quiz = document.getElementById('quiz');
+const results = document.getElementById('results');
+const answeredEl = document.getElementById('answered');
+const percentEl = document.getElementById('percent');
+const barEl = document.getElementById('bar');
+let checked = false;
+
+function esc(s){
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function norm(s){
+  return String(s)
+    .toLowerCase()
+    .replace(/[\u2018\u2019\u02BC`]/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^[\s.,!?;:]+|[\s.,!?;:]+$/g, '');
+}
+
+function placeholderFor(topic){
+  if (topic === 'Prepositions') return 'предлог';
+  if (topic === 'Question words' || topic === 'Relative pronouns') return 'слово';
+  if (topic === 'Collocations') return 'глагол';
+  if (topic === 'Extra word') return 'лишнее слово';
+  if (topic === 'Word formation') return 'слово';
+  return 'ответ';
+}
+
+function inputHtml(item, n){
+  return '<input class="answer" type="text" data-id="' + n + '" aria-label="Ответ на вопрос ' + n + '" placeholder="' + placeholderFor(item.topic) + '" autocomplete="off" spellcheck="false">';
+}
+
+function render(){
+  quiz.innerHTML = DATA.map(function(item, idx){
+    const n = idx + 1;
+    let body = '';
+    if (item.type === 'mc') {
+      const q = esc(item.q).replace('______', '<span class="blank">______</span>');
+      const opts = item.o.map(function(o, j){
+        return '<label class="opt"><input type="radio" name="q' + n + '" value="' + j + '" data-id="' + n + '"><span>' + esc(o) + '</span></label>';
+      }).join('');
+      body = '<p class="qtext">' + q + '</p><div class="options">' + opts + '</div>';
+    } else if (item.topic === 'Extra word') {
+      body = '<p class="qtext">' + esc(item.q) + '</p>' +
+        '<div class="extraline"><label>Лишнее слово: ' + inputHtml(item, n) + '</label></div>';
+    } else {
+      const q = esc(item.q).replace('______', inputHtml(item, n));
+      body = '<p class="qtext">' + q + '</p>';
+    }
+    const typeLabel = item.type === 'mc' ? 'Выберите вариант' : 'Впишите ответ';
+    return '<article class="qcard" data-id="' + n + '">' +
+      '<div class="qhead"><span class="qnum">' + n + '</span>' +
+      '<span class="topic">' + esc(item.topic) + '</span>' +
+      '<span class="qtype">' + typeLabel + '</span></div>' +
+      body + '</article>';
+  }).join('');
+}
+
+function getInput(n){
+  return document.querySelector('.qcard[data-id="' + n + '"] input.answer');
+}
+
+function countAnswered(){
+  let count = 0;
+  DATA.forEach(function(item, idx){
+    const n = idx + 1;
+    if (item.type === 'mc') {
+      if (document.querySelector('input[name="q' + n + '"]:checked')) count++;
+    } else {
+      const inp = getInput(n);
+      if (inp && inp.value.trim()) count++;
+    }
+  });
+  return count;
+}
+
+function updateProgress(){
+  const done = countAnswered();
+  const total = DATA.length;
+  const pct = Math.round(done / total * 100);
+  answeredEl.textContent = done + ' / ' + total;
+  percentEl.textContent = pct + '%';
+  barEl.style.width = pct + '%';
+}
+
+function clearMarks(){
+  quiz.querySelectorAll('.qcard').forEach(function(card){
+    card.classList.remove('is-correct', 'is-wrong', 'is-skipped');
+  });
+  quiz.querySelectorAll('.opt').forEach(function(opt){
+    opt.classList.remove('ok', 'bad');
+  });
+  quiz.querySelectorAll('input.answer').forEach(function(inp){
+    inp.classList.remove('ok', 'bad', 'skip');
+  });
+}
+
+function reviewCard(m){
+  const item = m.item;
+  const correctText = item.type === 'mc' ? item.o[item.a] : item.a.join(' / ');
+  let q;
+  if (item.type === 'mc') {
+    q = esc(item.q).replace('______', '<span class="hl">' + esc(correctText) + '</span>');
+  } else if (item.topic === 'Extra word') {
+    q = esc(item.q) + '<div class="extra-answer" style="margin-top:8px;font-size:14px;color:#6b647f;">Лишнее слово: <span class="hl">' + esc(correctText) + '</span></div>';
+  } else {
+    q = esc(item.q).replace('______', '<span class="hl">' + esc(correctText) + '</span>');
+  }
+  const your = m.skipped
+    ? '<span class="muted">— не отвечено</span>'
+    : '<span class="bad-text">' + esc(m.your) + '</span>';
+  return '<div class="review-card">' +
+    '<div class="review-head"><span class="qnum small">' + m.n + '</span><span class="topic">' + esc(item.topic) + '</span></div>' +
+    '<p class="review-q">' + q + '</p>' +
+    '<p class="answer-line">Ваш ответ: ' + your + '</p>' +
+    '<p class="answer-line">Правильный ответ: <span class="good-text">' + esc(correctText) + '</span></p>' +
+    '<p class="explain">' + esc(item.e) + '</p>' +
+    '</div>';
+}
+
+function check(){
+  clearMarks();
+  let correct = 0, wrong = 0, skipped = 0;
+  const mistakes = [];
+
+  DATA.forEach(function(item, idx){
+    const n = idx + 1;
+    const card = document.querySelector('.qcard[data-id="' + n + '"]');
+
+    if (item.type === 'mc') {
+      const sel = document.querySelector('input[name="q' + n + '"]:checked');
+      if (!sel) {
+        skipped++;
+        card.classList.add('is-skipped');
+        mistakes.push({ item: item, n: n, skipped: true });
+        return;
+      }
+      const value = Number(sel.value);
+      if (value === item.a) {
+        correct++;
+        card.classList.add('is-correct');
+        sel.closest('.opt').classList.add('ok');
+      } else {
+        wrong++;
+        card.classList.add('is-wrong');
+        sel.closest('.opt').classList.add('bad');
+        card.querySelectorAll('.opt')[item.a].classList.add('ok');
+        mistakes.push({ item: item, n: n, your: item.o[value] });
+      }
+    } else {
+      const inp = getInput(n);
+      const raw = inp ? inp.value : '';
+      const value = norm(raw);
+      if (!value) {
+        skipped++;
+        card.classList.add('is-skipped');
+        if (inp) inp.classList.add('skip');
+        mistakes.push({ item: item, n: n, skipped: true });
+        return;
+      }
+      const ok = item.a.some(function(ans){ return norm(ans) === value; });
+      if (ok) {
+        correct++;
+        card.classList.add('is-correct');
+        if (inp) inp.classList.add('ok');
+      } else {
+        wrong++;
+        card.classList.add('is-wrong');
+        if (inp) inp.classList.add('bad');
+        mistakes.push({ item: item, n: n, your: raw.trim() });
+      }
+    }
+  });
+
+  const total = DATA.length;
+  const pct = Math.round(correct / total * 100);
+  results.hidden = false;
+  results.innerHTML =
+    '<div class="scorecard' + (pct === 100 ? ' perfect' : '') + '">' +
+      '<div class="pct">' + pct + '%</div>' +
+      '<div class="scoreline">' + correct + ' из ' + total + ' правильных</div>' +
+      '<div class="pills">' +
+        '<span class="pill">Верно: ' + correct + '</span>' +
+        '<span class="pill">Ошибки: ' + wrong + '</span>' +
+        '<span class="pill">Пропущено: ' + skipped + '</span>' +
+      '</div>' +
+    '</div>' +
+    (mistakes.length
+      ? '<h2 class="review-title">Разбор ошибок <span>' + mistakes.length + '</span></h2>' +
+        '<div class="review">' + mistakes.map(reviewCard).join('') + '</div>'
+      : '<div class="allgood">Отлично! Все ответы верные.</div>');
+
+  checked = true;
+  results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function reset(){
+  quiz.querySelectorAll('input').forEach(function(inp){
+    if (inp.type === 'radio') inp.checked = false;
+    else inp.value = '';
+  });
+  clearMarks();
+  results.hidden = true;
+  results.innerHTML = '';
+  checked = false;
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+quiz.addEventListener('input', function(){
+  updateProgress();
+  if (checked) {
+    clearMarks();
+    results.hidden = true;
+    results.innerHTML = '';
+    checked = false;
+  }
+});
+quiz.addEventListener('change', function(){
+  updateProgress();
+  if (checked) {
+    clearMarks();
+    results.hidden = true;
+    results.innerHTML = '';
+    checked = false;
+  }
+});
+
+document.getElementById('check').addEventListener('click', check);
+document.getElementById('reset').addEventListener('click', reset);
+
+render();
+updateProgress();
+</script>
+</body>
+</html>
